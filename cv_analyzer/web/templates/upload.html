@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Analyser un CV - CV Analyzer RH{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fas fa-upload"></i> Analyser un CV</h2>
+    <p class="text-muted">Telechargez un CV pour une analyse automatique par NLP</p>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <form method="POST" enctype="multipart/form-data">
+                <!-- Upload de fichier -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-file-pdf"></i> Fichier CV
+                    </label>
+                    <div class="upload-zone p-4 text-center border border-2 border-dashed rounded-3" id="dropZone">
+                        <i class="fas fa-cloud-upload-alt text-primary" style="font-size: 3rem;"></i>
+                        <p class="mt-2 mb-1">Glissez-deposez votre fichier ici ou cliquez pour selectionner</p>
+                        <small class="text-muted">Formats acceptes: PDF, DOCX, TXT (max 16 MB)</small>
+                        <input type="file" name="cv_file" id="cvFile" class="form-control mt-3"
+                               accept=".pdf,.docx,.doc,.txt" required>
+                    </div>
+                </div>
+
+                <!-- Sélection du profil de poste -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-briefcase"></i> Profil de poste (optionnel)
+                    </label>
+                    <select name="job_profile" class="form-select">
+                        <option value="">-- Analyse sans matching --</option>
+                        {% for key, titre in profils_postes.items() %}
+                            <option value="{{ key }}">{{ titre }}</option>
+                        {% endfor %}
+                    </select>
+                    <small class="text-muted">
+                        Selectionnez un profil pour obtenir un score de compatibilite
+                    </small>
+                </div>
+
+                <!-- Bouton de soumission -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-search-plus"></i> Lancer l'Analyse NLP
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Informations -->
+        <div class="card p-4 mb-3">
+            <h6><i class="fas fa-cogs"></i> Processus d'analyse</h6>
+            <ol class="small text-muted">
+                <li class="mb-2">Extraction du texte (PDF/DOCX)</li>
+                <li class="mb-2">Pretraitement et nettoyage NLP</li>
+                <li class="mb-2">Segmentation en sections</li>
+                <li class="mb-2">Extraction des competences</li>
+                <li class="mb-2">Analyse de l'experience</li>
+                <li class="mb-2">Identification des formations</li>
+                <li>Scoring et recommandation</li>
+            </ol>
+        </div>
+
+        <div class="card p-4">
+            <h6><i class="fas fa-lightbulb"></i> Conseils</h6>
+            <ul class="small text-muted">
+                <li class="mb-2">Les CVs bien structures donnent de meilleurs resultats</li>
+                <li class="mb-2">Les formats PDF avec texte (non images) sont preferes</li>
+                <li>Selectionnez un profil de poste pour un matching precis</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .upload-zone {
+        background-color: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .upload-zone:hover {
+        background-color: #e8f4fd;
+        border-color: #3498db !important;
+    }
+    .border-dashed {
+        border-style: dashed !important;
+    }
+</style>
+{% endblock %}

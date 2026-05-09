@@ -1,0 +1,26 @@
+# =============================================================
+# Système Intelligent d'Analyse de CV basé sur le NLP
+# Département des Ressources Humaines
+# =============================================================
+
+# Framework Web
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Extraction de texte - PDF
+PyPDF2==3.0.1
+pdfplumber==0.10.3
+
+# Extraction de texte - DOCX
+python-docx==1.1.0
+
+# NLP et Traitement de Texte
+spacy==3.7.2
+nltk==3.8.1
+
+# Utilitaires
+python-dateutil==2.8.2
+chardet==5.2.0
+
+# Production
+gunicorn==21.2.0

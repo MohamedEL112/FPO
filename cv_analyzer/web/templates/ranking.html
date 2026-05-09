@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Classement - CV Analyzer RH{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fas fa-ranking-star"></i> Classement des Candidats</h2>
+    <p class="text-muted">Candidats classes par score de compatibilite</p>
+</div>
+
+{% if results %}
+<div class="card p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Rang</th>
+                    <th>Candidat</th>
+                    <th>Poste Cible</th>
+                    <th>Score Global</th>
+                    <th>Competences</th>
+                    <th>Experience</th>
+                    <th>Formation</th>
+                    <th>Recommandation</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                <tr>
+                    <td>
+                        {% if result.rang == 1 %}
+                            <span class="badge bg-warning text-dark"><i class="fas fa-trophy"></i> 1</span>
+                        {% elif result.rang == 2 %}
+                            <span class="badge bg-secondary">2</span>
+                        {% elif result.rang == 3 %}
+                            <span class="badge bg-info">3</span>
+                        {% else %}
+                            <span class="badge bg-light text-dark">{{ result.rang }}</span>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ result.profil.nom_candidat }}</strong></td>
+                    <td>{{ result.poste_cible | replace('_', ' ') | title }}</td>
+                    <td>
+                        <span class="badge score-badge
+                            {% if result.score.score_global >= 0.65 %}bg-success
+                            {% elif result.score.score_global >= 0.50 %}bg-warning
+                            {% else %}bg-danger{% endif %}">
+                            {{ result.score.score_pourcentage }}%
+                        </span>
+                    </td>
+                    <td>
+                        <div class="progress" style="height: 8px; width: 80px;">
+                            <div class="progress-bar bg-primary" style="width: {{ result.score.details.competences_techniques.score * 100 }}%"></div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="progress" style="height: 8px; width: 80px;">
+                            <div class="progress-bar bg-info" style="width: {{ result.score.details.experience.score * 100 }}%"></div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="progress" style="height: 8px; width: 80px;">
+                            <div class="progress-bar bg-success" style="width: {{ result.score.details.formation.score * 100 }}%"></div>
+                        </div>
+                    </td>
+                    <td>
+                        <small class="{% if result.score.score_global >= 0.65 %}text-success
+                            {% elif result.score.score_global >= 0.50 %}text-warning
+                            {% else %}text-danger{% endif %}">
+                            {{ result.score.recommandation.niveau | replace('_', ' ') }}
+                        </small>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('result', index=loop.index0) }}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="card p-5 text-center">
+    <i class="fas fa-chart-bar text-muted" style="font-size: 4rem;"></i>
+    <h5 class="mt-3">Aucun classement disponible</h5>
+    <p class="text-muted">Analysez des CVs avec un profil de poste pour generer le classement</p>
+    <a href="{{ url_for('upload_cv') }}" class="btn btn-primary">
+        <i class="fas fa-upload"></i> Analyser un CV
+    </a>
+</div>
+{% endif %}
+{% endblock %}

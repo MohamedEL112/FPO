@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Environnement virtuel
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (fichiers CV utilisateurs)
+uploads/*.pdf
+uploads/*.docx
+uploads/*.doc
+uploads/*.txt
+!uploads/.gitkeep
+
+# Données sensibles
+*.env
+.env
+instance/
+
+# Logs
+*.log
+logs/
+
+# Base de données locale
+*.db
+*.sqlite3
